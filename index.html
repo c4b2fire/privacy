@@ -4,7 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Datenschutzerklärung – c4b2fire</title>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -13,7 +12,7 @@
       --surface: #161616;
       --border: #2a2a2a;
       --text: #e8e4de;
-      --muted: #7a7570;
+      --muted: #8b857f;
       --accent: #c9a96e;
       --accent-dim: rgba(201,169,110,0.12);
     }
@@ -21,8 +20,7 @@
     body {
       background: var(--bg);
       color: var(--text);
-      font-family: 'DM Sans', sans-serif;
-      font-weight: 300;
+      font-family: Georgia, "Times New Roman", serif;
       line-height: 1.8;
       min-height: 100vh;
     }
@@ -30,17 +28,21 @@
     header {
       border-bottom: 1px solid var(--border);
       padding: 2rem 0;
+      background: rgba(15, 15, 15, 0.95);
+      position: sticky;
+      top: 0;
+      backdrop-filter: blur(10px);
+      z-index: 10;
     }
 
     .container {
-      max-width: 720px;
+      max-width: 840px;
       margin: 0 auto;
       padding: 0 2rem;
     }
 
     .brand {
-      font-family: 'DM Serif Display', serif;
-      font-size: 1.4rem;
+      font-size: 1.35rem;
       color: var(--accent);
       letter-spacing: 0.08em;
       text-decoration: none;
@@ -48,12 +50,12 @@
 
     .brand span {
       color: var(--muted);
-      font-family: 'DM Sans', sans-serif;
+      font-family: Arial, Helvetica, sans-serif;
       font-size: 0.8rem;
-      font-weight: 400;
+      font-weight: 500;
       letter-spacing: 0.15em;
       text-transform: uppercase;
-      margin-left: 1rem;
+      margin-left: 0.9rem;
     }
 
     main {
@@ -61,45 +63,64 @@
     }
 
     .page-title {
-      font-family: 'DM Serif Display', serif;
       font-size: clamp(2rem, 5vw, 3rem);
       line-height: 1.15;
+      margin-bottom: 0.75rem;
       color: var(--text);
-      margin-bottom: 0.5rem;
     }
 
     .page-meta {
       color: var(--muted);
-      font-size: 0.85rem;
-      letter-spacing: 0.05em;
-      margin-bottom: 3rem;
-      padding-bottom: 3rem;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 0.9rem;
+      letter-spacing: 0.04em;
+      margin-bottom: 2.5rem;
+      padding-bottom: 2rem;
       border-bottom: 1px solid var(--border);
     }
 
-    section {
+    .intro {
+      font-size: 1.02rem;
+      color: #cbc5be;
       margin-bottom: 2.5rem;
     }
 
-    h2 {
-      font-family: 'DM Serif Display', serif;
-      font-size: 1.25rem;
-      color: var(--accent);
-      margin-bottom: 0.75rem;
-      margin-top: 2.5rem;
+    section {
+      margin-bottom: 2.25rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.5rem 1.5rem 1.25rem;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.16);
     }
 
-    p {
-      color: #b8b4ae;
-      margin-bottom: 1rem;
-      font-size: 0.97rem;
+    h2 {
+      font-size: 1.2rem;
+      color: var(--accent);
+      margin-bottom: 0.85rem;
+    }
+
+    p, li {
+      color: #c2bcb5;
+      font-size: 0.98rem;
+    }
+
+    p + p {
+      margin-top: 0.9rem;
+    }
+
+    ul {
+      margin: 0.7rem 0 0.3rem 1.25rem;
+    }
+
+    li + li {
+      margin-top: 0.35rem;
     }
 
     a {
       color: var(--accent);
       text-decoration: none;
       border-bottom: 1px solid rgba(201,169,110,0.3);
-      transition: border-color 0.2s;
     }
 
     a:hover {
@@ -108,116 +129,254 @@
 
     .info-box {
       background: var(--accent-dim);
-      border: 1px solid rgba(201,169,110,0.2);
+      border: 1px solid rgba(201,169,110,0.25);
       border-left: 3px solid var(--accent);
-      padding: 1.25rem 1.5rem;
-      margin: 1.5rem 0;
-      border-radius: 0 4px 4px 0;
+      padding: 1rem 1.1rem;
+      margin-top: 1rem;
+      border-radius: 0 8px 8px 0;
     }
 
-    .info-box p {
-      margin: 0;
-      font-size: 0.9rem;
+    .small {
+      color: var(--muted);
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 0.88rem;
     }
 
     footer {
       border-top: 1px solid var(--border);
       padding: 2rem 0;
       color: var(--muted);
-      font-size: 0.8rem;
-      letter-spacing: 0.05em;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 0.85rem;
+      letter-spacing: 0.03em;
     }
 
     footer .container {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      flex-wrap: wrap;
       gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 700px) {
+      .container { padding: 0 1.15rem; }
+      section { padding: 1.2rem 1rem 1rem; }
+      .brand span { display: block; margin-left: 0; margin-top: 0.35rem; }
     }
   </style>
 </head>
 <body>
+  <header>
+    <div class="container">
+      <a href="https://www.etsy.com/shop/c4b2fire" class="brand">
+        c4b2fire
+        <span>Dark Art Prints</span>
+      </a>
+    </div>
+  </header>
 
-<header>
-  <div class="container">
-    <a href="https://www.etsy.com/shop/c4b2fire" class="brand">
-      c4b2fire
-      <span>Dark Art Prints</span>
-    </a>
-  </div>
-</header>
+  <main>
+    <div class="container">
+      <h1 class="page-title">Datenschutzerklärung</h1>
+      <p class="page-meta">Stand: 26.03.2026 · c4b2fire · Einzelunternehmen</p>
 
-<main>
-  <div class="container">
-
-    <h1 class="page-title">Datenschutzerklärung</h1>
-    <p class="page-meta">Zuletzt aktualisiert: Juni 2025 &nbsp;·&nbsp; c4b2fire (Kleinunternehmer gem. §19 UStG)</p>
-
-    <section>
-      <p>Diese Datenschutzerklärung informiert darüber, wie c4b2fire mit personenbezogenen Daten umgeht, die im Zusammenhang mit der Nutzung unserer Tools und Dienste – einschließlich der Pinterest-API-Integration – erhoben werden.</p>
-    </section>
-
-    <section>
-      <h2>1. Verantwortlicher</h2>
-      <p>
-        c4b2fire<br/>
-        Einzelunternehmen (Kleinunternehmer gem. §19 UStG)<br/>
-        Deutschland<br/>
-        Kontakt: <a href="https://www.etsy.com/shop/c4b2fire">www.etsy.com/shop/c4b2fire</a>
+      <p class="intro">
+        Diese Datenschutzerklärung informiert darüber, wie personenbezogene Daten auf dieser Website sowie im Zusammenhang mit der Verwaltung der Online-Präsenz von c4b2fire verarbeitet werden. Dazu gehört insbesondere die Nutzung technischer Schnittstellen zur Veröffentlichung und Verwaltung eigener Inhalte auf Plattformen wie Pinterest.
       </p>
-    </section>
 
-    <section>
-      <h2>2. Welche Daten werden verarbeitet</h2>
-      <p>Im Rahmen der Pinterest-API-Integration werden ausschließlich folgende Daten verarbeitet:</p>
-      <div class="info-box">
-        <p>Pinterest-Zugangstokens des Kontoinhabers, Metadaten zu geplanten Pins (Bildpfad, Titel, Beschreibung, Board-Ziel) sowie Zeitstempel der Veröffentlichung.</p>
-      </div>
-      <p>Es werden keine personenbezogenen Daten Dritter gespeichert, verkauft oder weitergegeben. Die Verarbeitung erfolgt ausschließlich zur Verwaltung des eigenen Pinterest-Unternehmenskontos.</p>
-    </section>
+      <section>
+        <h2>1. Verantwortlicher</h2>
+        <p>
+          Oliver Göpfert<br>
+          c4b2fire<br>
+          Zur Hufe 3<br>
+          34277 Fuldabrück<br>
+          Deutschland
+        </p>
+        <p>
+          E-Mail: <a href="mailto:c4b2fire@gmail.com">c4b2fire@gmail.com</a><br>
+          Etsy-Shop: <a href="https://www.etsy.com/shop/c4b2fire" target="_blank" rel="noopener">https://www.etsy.com/shop/c4b2fire</a>
+        </p>
+      </section>
 
-    <section>
-      <h2>3. Zweck der Verarbeitung</h2>
-      <p>Die Pinterest-API wird ausschließlich genutzt, um Pins für das eigene Unternehmenskonto (c4b2fire) zu planen und zu veröffentlichen. Jeder Pin wird manuell ausgewählt und freigegeben. Es findet keine automatisierte Massenveröffentlichung ohne manuelle Kontrolle statt.</p>
-    </section>
+      <section>
+        <h2>2. Allgemeines zur Datenverarbeitung</h2>
+        <p>
+          Wir verarbeiten personenbezogene Daten ausschließlich im Rahmen der geltenden datenschutzrechtlichen Vorschriften, insbesondere der Datenschutz-Grundverordnung (DSGVO) und des Bundesdatenschutzgesetzes (BDSG).
+        </p>
+        <p>
+          Personenbezogene Daten werden nur verarbeitet, soweit dies für die Bereitstellung dieser Website, die Kommunikation mit Interessenten und Kunden, die Verwaltung unserer geschäftlichen Online-Präsenzen oder die technische Absicherung unserer Systeme erforderlich ist.
+        </p>
+      </section>
 
-    <section>
-      <h2>4. Speicherung und Weitergabe</h2>
-      <p>Zugangstokens und Konfigurationsdaten werden ausschließlich lokal auf dem eigenen Server gespeichert und nicht an Dritte übermittelt. Es erfolgt keine Zusammenführung mit Daten aus anderen Quellen oder Diensten.</p>
-      <p>Pinterest-Daten werden nicht für Werbezwecke, Tracking oder die Erstellung von Nutzerprofilen verwendet.</p>
-    </section>
+      <section>
+        <h2>3. Aufruf dieser Website</h2>
+        <p>
+          Beim Besuch dieser Website werden durch den Webserver technisch erforderliche Informationen in sogenannten Server-Logfiles verarbeitet. Dies betrifft insbesondere:
+        </p>
+        <ul>
+          <li>IP-Adresse</li>
+          <li>Datum und Uhrzeit des Zugriffs</li>
+          <li>aufgerufene Datei bzw. URL</li>
+          <li>übertragene Datenmenge</li>
+          <li>Browsertyp und Browserversion</li>
+          <li>Betriebssystem</li>
+          <li>Referrer-URL, sofern vom Browser übermittelt</li>
+        </ul>
+        <p>
+          Die Verarbeitung erfolgt zur Bereitstellung der Website, zur Sicherstellung der Stabilität und Sicherheit sowie zur Fehleranalyse.
+        </p>
+        <p>
+          Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO. Unser berechtigtes Interesse liegt in einem sicheren und zuverlässigen Betrieb der Website.
+        </p>
+      </section>
 
-    <section>
-      <h2>5. Rechtsgrundlage</h2>
-      <p>Die Verarbeitung erfolgt auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse) zur Verwaltung des eigenen Geschäftsauftritts auf Pinterest, sowie der ausdrücklichen Einwilligung des Kontoinhabers.</p>
-    </section>
+      <section>
+        <h2>4. Kontaktaufnahme</h2>
+        <p>
+          Wenn Sie uns per E-Mail oder über externe Plattformen wie Etsy kontaktieren, verarbeiten wir die von Ihnen übermittelten Daten, um Ihre Anfrage zu bearbeiten.
+        </p>
+        <p>
+          Dazu können insbesondere Name, E-Mail-Adresse, Bestellbezug, Nachrichteninhalt und sonstige freiwillig mitgeteilte Informationen gehören.
+        </p>
+        <p>
+          Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO, sofern die Anfrage auf einen Vertrag oder vorvertragliche Maßnahmen gerichtet ist, sowie Art. 6 Abs. 1 lit. f DSGVO bei sonstigen Anfragen.
+        </p>
+      </section>
 
-    <section>
-      <h2>6. Deine Rechte</h2>
-      <p>Als betroffene Person hast du das Recht auf Auskunft, Berichtigung, Löschung und Einschränkung der Verarbeitung deiner Daten sowie das Recht auf Datenübertragbarkeit. Anfragen können direkt über den Etsy-Shop-Kontakt gestellt werden.</p>
-    </section>
+      <section>
+        <h2>5. Nutzung von Etsy</h2>
+        <p>
+          Verkäufe und Bestellabwicklungen erfolgen über unseren Etsy-Shop. Wenn Sie dort eine Bestellung aufgeben oder mit uns kommunizieren, verarbeitet Etsy personenbezogene Daten auch in eigener datenschutzrechtlicher Verantwortung.
+        </p>
+        <p>
+          Soweit uns im Rahmen der Bestellabwicklung Daten von Etsy übermittelt werden, verarbeiten wir diese ausschließlich zur Vertragsabwicklung, Kundenkommunikation und Erfüllung gesetzlicher Pflichten.
+        </p>
+        <p>
+          Weitere Informationen zur Datenverarbeitung durch Etsy finden Sie in den Datenschutzinformationen von Etsy.
+        </p>
+      </section>
 
-    <section>
-      <h2>7. Externe Dienste</h2>
-      <p>Diese Seite verwendet Google Fonts (Schriftarten). Dabei können technische Daten wie die IP-Adresse an Google übermittelt werden. Weitere Informationen: <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">policies.google.com/privacy</a></p>
-      <p>Für die Pinterest-Integration gelten zusätzlich die <a href="https://policy.pinterest.com/de/privacy-policy" target="_blank" rel="noopener">Datenschutzrichtlinien von Pinterest</a>.</p>
-    </section>
+      <section>
+        <h2>6. Nutzung von Pinterest und Pinterest-API</h2>
+        <p>
+          Zur Verwaltung unseres Pinterest-Unternehmenskontos nutzen wir technische Schnittstellen von Pinterest, insbesondere die Pinterest-API. Diese Nutzung dient ausschließlich dazu, eigene Inhalte von c4b2fire zu planen, zu veröffentlichen, zu verwalten und auszuwerten.
+        </p>
+        <p>
+          Im Rahmen dieser Nutzung können insbesondere folgende Daten verarbeitet werden:
+        </p>
+        <ul>
+          <li>technische Authentifizierungsdaten wie Zugriffstokens</li>
+          <li>Kontoinformationen des verbundenen Pinterest-Business-Accounts</li>
+          <li>Board-Informationen</li>
+          <li>Pin-Metadaten wie Titel, Beschreibung, Ziel-URL, Bildreferenzen und Veröffentlichungszeitpunkte</li>
+          <li>technische Protokoll- und Statusdaten zur erfolgreichen Übertragung und Veröffentlichung</li>
+        </ul>
+        <p>
+          Die Verarbeitung erfolgt ausschließlich zum Betrieb und zur Verwaltung der eigenen Unternehmenspräsenz auf Pinterest. Es erfolgt keine entgeltliche Weitergabe, kein Verkauf personenbezogener Daten und keine Nutzung zu fremden Werbezwecken.
+        </p>
+        <p>
+          Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO. Unser berechtigtes Interesse liegt in einer effizienten Verwaltung und Vermarktung unserer eigenen Inhalte und Produkte.
+        </p>
+        <div class="info-box">
+          <p>
+            Es werden über diese Website keine Pinterest-Logins für Endnutzer angeboten. Die API-Nutzung dient ausschließlich der Verwaltung des eigenen c4b2fire-Pinterest-Kontos.
+          </p>
+        </div>
+      </section>
 
-    <section>
-      <h2>8. Kontakt</h2>
-      <p>Bei Fragen zur Verarbeitung personenbezogener Daten erreichst du uns über den <a href="https://www.etsy.com/shop/c4b2fire" target="_blank" rel="noopener">Etsy-Shop von c4b2fire</a>.</p>
-    </section>
+      <section>
+        <h2>7. Empfänger personenbezogener Daten</h2>
+        <p>
+          Eine Weitergabe personenbezogener Daten erfolgt nur, soweit dies rechtlich zulässig und für die jeweiligen Zwecke erforderlich ist.
+        </p>
+        <p>
+          Empfänger können insbesondere sein:
+        </p>
+        <ul>
+          <li>technische Hosting-Dienstleister</li>
+          <li>Etsy als Plattformbetreiber</li>
+          <li>Pinterest als Betreiber der angebundenen Plattform und API</li>
+          <li>ggf. Versand-, Zahlungs- oder Produktionsdienstleister im Rahmen konkreter Bestellungen</li>
+          <li>Behörden oder sonstige öffentliche Stellen bei gesetzlicher Verpflichtung</li>
+        </ul>
+      </section>
 
-  </div>
-</main>
+      <section>
+        <h2>8. Drittlandübermittlungen</h2>
+        <p>
+          Bei der Nutzung von Plattformen wie Etsy oder Pinterest kann nicht ausgeschlossen werden, dass personenbezogene Daten auch in Staaten außerhalb der Europäischen Union oder des Europäischen Wirtschaftsraums verarbeitet werden.
+        </p>
+        <p>
+          Soweit hierbei eine Drittlandübermittlung erfolgt, stützen die jeweiligen Anbieter diese nach eigenen Angaben auf geeignete datenschutzrechtliche Garantien, etwa Standardvertragsklauseln oder vergleichbare Mechanismen.
+        </p>
+      </section>
 
-<footer>
-  <div class="container">
-    <span>© 2025 c4b2fire – Alle Rechte vorbehalten</span>
-    <span>Kleinunternehmer gem. §19 UStG · Deutschland</span>
-  </div>
-</footer>
+      <section>
+        <h2>9. Cookies und Tracking</h2>
+        <p>
+          Diese Website verwendet derzeit keine eigenen Analyse-, Marketing- oder Tracking-Cookies.
+        </p>
+        <p>
+          Sofern künftig zusätzliche Dienste eingebunden werden, die eine Einwilligung erfordern, wird diese Datenschutzerklärung entsprechend aktualisiert.
+        </p>
+      </section>
 
+      <section>
+        <h2>10. Speicherdauer</h2>
+        <p>
+          Personenbezogene Daten werden nur so lange gespeichert, wie dies für die jeweiligen Zwecke erforderlich ist oder gesetzliche Aufbewahrungspflichten bestehen.
+        </p>
+        <p>
+          Handels- und steuerrechtliche Aufbewahrungsfristen können je nach Dokumenttyp insbesondere 6, 8 oder 10 Jahre betragen.
+        </p>
+      </section>
+
+      <section>
+        <h2>11. Ihre Rechte</h2>
+        <p>
+          Ihnen stehen nach Maßgabe der gesetzlichen Vorschriften insbesondere folgende Rechte zu:
+        </p>
+        <ul>
+          <li>Recht auf Auskunft nach Art. 15 DSGVO</li>
+          <li>Recht auf Berichtigung nach Art. 16 DSGVO</li>
+          <li>Recht auf Löschung nach Art. 17 DSGVO</li>
+          <li>Recht auf Einschränkung der Verarbeitung nach Art. 18 DSGVO</li>
+          <li>Recht auf Datenübertragbarkeit nach Art. 20 DSGVO</li>
+          <li>Recht auf Widerspruch nach Art. 21 DSGVO</li>
+          <li>Recht auf Beschwerde bei einer Datenschutzaufsichtsbehörde</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>12. Zuständige Aufsichtsbehörde</h2>
+        <p>
+          Der Hessische Beauftragte für Datenschutz und Informationsfreiheit<br>
+          Postfach 3163<br>
+          65021 Wiesbaden<br>
+          E-Mail: <a href="mailto:poststelle@datenschutz.hessen.de">poststelle@datenschutz.hessen.de</a>
+        </p>
+      </section>
+
+      <section>
+        <h2>13. Aktualität und Änderung dieser Datenschutzerklärung</h2>
+        <p>
+          Wir behalten uns vor, diese Datenschutzerklärung anzupassen, wenn dies aufgrund rechtlicher, technischer oder organisatorischer Änderungen erforderlich wird.
+        </p>
+      </section>
+
+      <p class="small">
+        Hinweis: Diese Seite verzichtet bewusst auf extern nachgeladene Webfonts und unnötige Drittanbieter-Skripte, um Datenübermittlungen auf das notwendige Maß zu reduzieren.
+      </p>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <span>© 2026 c4b2fire</span>
+      <span>Datenschutz · Deutschland · Einzelunternehmen</span>
+    </div>
+  </footer>
 </body>
 </html>
